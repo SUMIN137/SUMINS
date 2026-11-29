@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>플래너</title>
+<title>Planner</title>
 <script>
   try { var p = localStorage.getItem("theme"); if (p === "light" || p === "dark") document.documentElement.setAttribute("data-theme", p); } catch (e) {}
   // 무료 웹폰트: 고른 글꼴만 내려받음 (오프라인이면 기본 글꼴로 자동 대체)
@@ -173,19 +173,21 @@
   .sec-h.over, .frow.over { background: var(--hover); outline: 1px dashed var(--sub); }
   .empty { color: var(--sub); font-size: 13px; padding: 6px 4px; }
 
-  .task { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  .task { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px;
     padding: 8px 4px; border-bottom: 1px solid var(--line); }
   .task:last-child { border-bottom: 0; }
   .task[draggable="true"] { cursor: grab; }
-  .check { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--sub); display: grid; place-items: center;
-    font-size: 13px; line-height: 1; color: var(--inkfg); text-align: center; flex: none; }
-  .nocheck { width: 22px; height: 22px; flex: none; display: grid; place-items: center; }
+  .check { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--sub); display: grid; place-items: center;
+    font-size: 11px; line-height: 1; color: var(--inkfg); text-align: center; flex: none; }
+  .nocheck { width: 18px; height: 18px; flex: none; display: grid; place-items: center; }
   .nocheck::before { content: ""; width: 2px; height: 13px; border-radius: 2px; background: var(--line); }
   .check.on, .task.done .check { background: var(--ink); border-color: var(--ink); }
-  .check.b { background: transparent; color: var(--ink); border-color: var(--ink); font-weight: 700; font-size: 11px; }
+  .check.b { background: transparent; color: var(--ink); border-color: var(--ink); font-weight: 700; font-size: 10px; }
+  .check.part { border-color: var(--ink); background: conic-gradient(var(--ink) calc(var(--p, 0) * 1turn), transparent 0); }   /* 운동 연동 루틴: 체크한 비율만큼 채워짐 */
   .title { display: block; line-height: 1.35; word-break: break-word; position: relative; }
   .title small { display: block; color: var(--sub); font-size: 12px; margin-top: 1px; }
-  #side .title { font-size: 14px; } #side .title small { font-size: 11px; }   /* 진행바 리스트(.ptitle 14px / .pmeta 11px)와 같은 크기 */
+  #side .title, #fside .title { font-size: 14px; } #side .title small, #fside .title small { font-size: 11px; }
+  #fside .frow { font-size: 14px; } #fside .cnt { font-size: 11px; }   /* 폴더 탭 = 아이디어 저장소·오래 걸리는 일 탭과 같은 글자 크기 */   /* 진행바 리스트(.ptitle 14px / .pmeta 11px)와 같은 크기 */
   .title > span { position: relative; }
   .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--ec, var(--d0)); }
   .task.done .title { color: var(--sub); }
@@ -266,11 +268,13 @@
      ========================================================= */
   .ev { display: block; width: 100%; font-size: 11px; line-height: 1.25; padding: 1px 4px; margin-top: 2px; border-radius: 4px;
     overflow: hidden; white-space: normal; overflow-wrap: anywhere; text-align: left; position: relative; } /* 줄임표(...) 없이 여러 줄로 */
+  .rn { font-size: .72em; font-weight: 400; margin-left: 3px; opacity: .65; white-space: nowrap; letter-spacing: -.2px; }
   .ev.allday { background: var(--ef, var(--c0)); color: var(--et, var(--ink)); }
   .mbar { position: absolute; z-index: 1; box-sizing: border-box; padding: 1px 4px; font-size: 11px; line-height: 1.25; text-align: left;
     white-space: normal; overflow-wrap: anywhere; overflow: hidden; background: var(--ef, var(--c0)); color: var(--et, var(--ink)); }
   .mbar.s { border-top-left-radius: 4px; border-bottom-left-radius: 4px; } .mbar.e { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
-  .bsp { margin-top: 2px; }
+  .bsp { margin-top: 2px; } .bsp.mini { margin-top: 3px; }
+  .mbar.mini { padding: 0; border-radius: 1px; background: var(--ec, var(--d0)); pointer-events: none; display: block; }
   .ev.timed { padding-left: 9px; color: var(--ink); }
   .ev.timed::before { content: ""; position: absolute; left: 3px; top: 2px; bottom: 2px; width: 2px; min-height: 10px; border-radius: 2px; background: var(--ec, var(--d0)); }
   .ev.rem { display: flex; align-items: flex-start; gap: 3px; padding: 1px 2px; color: var(--ink); }
@@ -332,7 +336,7 @@
   .ucell .ev { font-size: 9px; padding: 0 2px; margin-top: 0; border-radius: 3px; }
   .ucell .ev.rem { padding: 0 1px; }
   .ucell .hol { font-size: 8.5px; padding: 0 1px; }
-  .ucell .rchk { width: 10px; height: 10px; font-size: 7px; }
+  .ucell .rchk { font-size: .8em; width: 1.2em; height: 1.2em; border-width: 1px; }
   .gut { position: relative; font-size: 9px; color: var(--sub); }
   .gut span { position: absolute; right: 3px; transform: translateY(-50%); }
   .gut span.f { transform: translateY(2px); } .gut span.l { transform: translateY(calc(-100% - 2px)); }
@@ -347,7 +351,7 @@
   @container wkc (min-width: 600px) {
     .wk { --gw: 44px; }
     .wkh .wd { font-size: 11px; } .wkh .wn { width: 26px; height: 26px; font-size: 14px; }
-    .ucell .ev { font-size: 11px; padding: 1px 4px; } .ucell .hol { font-size: 11px; } .ucell .rchk { width: 12px; height: 12px; font-size: 8px; }
+    .ucell .ev { font-size: 11px; padding: 1px 4px; } .ucell .hol { font-size: 11px; } .ucell .rchk { font-size: .8em; width: 1.2em; height: 1.2em; }
     .blk { font-size: 11.5px; padding: 2px 5px; border-left-width: 3px; border-radius: 6px; word-break: normal; overflow-wrap: anywhere; }
     .blk small { font-size: 10.5px; } .gut { font-size: 11px; }
   }
@@ -377,6 +381,10 @@
   /* 루틴 */
   .catbar { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0 4px; align-items: center; }
   .rcols { display: block; }
+  .rbtabs { margin-bottom: 10px; }
+  .wgroup { margin-top: 12px; } .wrow { display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid var(--line); }
+  .wrow .wn { flex: 1; min-width: 0; font-size: 14px; word-break: break-word; text-align: left; } .wrow.done .wn { color: var(--sub); text-decoration: line-through; }
+  .wrow small { display: block; color: var(--sub); font-size: 11px; } .wsum { margin: 8px 0 4px; font-size: 13px; color: var(--sub); } .wsum .track { margin-top: 4px; }
   #mealBox { margin-top: 26px; padding-top: 4px; border-top: 1px solid var(--line); }
   @media (min-width: 1200px) { .rcols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; } #mealBox { margin-top: 0; border-top: 0; border-left: 1px solid var(--line); padding: 0 0 0 24px; } }
   .mealform { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
@@ -400,6 +408,7 @@
   .sq { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--sub); }
   .sq.off { border-color: var(--line); }
   .sq.full { background: var(--ink); border-color: var(--ink); }
+  .sq.part { background: linear-gradient(to top, var(--ink) calc(var(--p, 0) * 100%), transparent 0); border-color: var(--ink); }
   .sq.planb { background: linear-gradient(135deg, var(--ink) 50%, transparent 50%); border-color: var(--ink); }
   .sq.today { outline: 1px solid var(--sub); outline-offset: 1px; }
   .note { font-size: 13px; color: var(--sub); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 12px; }
@@ -573,6 +582,8 @@
           <div style="margin-top:14px"><button class="btn ghost" id="addRoutine">+ 루틴 추가</button></div>
         </div>
         <div id="mealBox">
+          <div class="rbtabs"><div class="vseg" id="rbTabs"><button type="button" data-b="meal">식단</button><button type="button" data-b="work">운동</button></div></div>
+          <div id="mealPane">
           <div class="sec-h first"><span>식단 기록</span><span id="mealDate"></span></div>
           <div class="mealform">
             <button class="slotbtn" id="mSlot" type="button" aria-label="시간대 바꾸기"></button>
@@ -582,6 +593,20 @@
           </div>
           <div class="hint">시간대 버튼을 누를 때마다 아침 → 점심 → 저녁으로 바뀌어요. ‘간식’을 켜고 추가하면 고른 시간대의 식사 아래에 붙어요.</div>
           <div id="mealList"></div>
+          </div>
+          <div id="workPane" class="hidden">
+            <div class="sec-h first"><span>운동 기록</span><span id="workDate"></span></div>
+            <div id="workSum"></div>
+            <div class="mealform">
+              <input id="wInput" type="text" list="wNames" autocomplete="off" enterkeyhint="done" placeholder="운동명 (예: 스쿼트, 플랭크)">
+              <button class="btn small" id="wAdd" type="button">추가</button>
+            </div>
+            <datalist id="wNames"></datalist>
+            <div class="optrow" id="wParts" style="margin-top:8px"></div>
+            <div class="hint">부위를 고르고(여러 개 가능) 운동명을 적어 추가하세요. 체크하면 루틴의 ‘운동’ 항목이 체크한 비율만큼 채워지고, 모두 체크하면 완료돼요.</div>
+            <div id="workList"></div>
+            <div id="workLink"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -633,7 +658,7 @@ const db = initializeFirestore(app, {
 /* =========================================================
    유틸
    ========================================================= */
-const WEEK_START = 1; // 한 주의 시작 요일: 1=월요일, 0=일요일
+const WEEK_START = 0; // 한 주의 시작 요일: 1=월요일, 0=일요일
 const $ = (s, r = document) => r.querySelector(s);
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch { return d; } },
@@ -775,7 +800,7 @@ function openHolMenu() {
    상태
    ========================================================= */
 const S = {
-  uid: null, tasks: [], folders: [], routines: [], cats: [], quotes: [], meals: [], mSlot: null, mSnack: false, diary: new Map(), logs: new Map(), days: new Map(),
+  uid: null, tasks: [], folders: [], routines: [], cats: [], quotes: [], meals: [], workouts: [], rbox: "meal", wParts: new Set(), mSlot: null, mSnack: false, diary: new Map(), logs: new Map(), days: new Map(),
   tab: "plan", view: "month", date: todayStr(),
   open: new Set(JSON.parse(LS.get("openFolders", "[]"))),
   openTrack: new Set(), showArch: false,
@@ -854,7 +879,7 @@ $("#logoutBtn").onclick = () => signOut(auth);
 onAuthStateChanged(auth, (user) => {
   unsubs.forEach((u) => u()); unsubs = [];
   if (!user) {
-    S.uid = null; S.tasks = []; S.folders = []; S.routines = []; S.cats = []; S.quotes = []; S.meals = [];
+    S.uid = null; S.tasks = []; S.folders = []; S.routines = []; S.cats = []; S.quotes = []; S.meals = []; S.workouts = [];
     $("#shell").classList.add("hidden"); $("#login").classList.remove("hidden"); return;
   }
   S.uid = user.uid;
@@ -868,7 +893,7 @@ function listen() {
   const since = addDays(todayStr(), -90);
   const watch = (name, key) => unsubs.push(onSnapshot(col(name), (s) => { S[key] = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderAll(); }));
   watch("tasks", "tasks"); watch("folders", "folders"); watch("routines", "routines");
-  watch("routineCats", "cats"); watch("quotes", "quotes"); watch("meals", "meals");
+  watch("routineCats", "cats"); watch("quotes", "quotes"); watch("meals", "meals"); watch("workouts", "workouts");
   unsubs.push(onSnapshot(col("days"), (s) => { S.days = new Map(s.docs.map((d) => [d.id, d.data()])); renderAll(); }));
   unsubs.push(onSnapshot(query(col("routineLogs"), where("date", ">=", since)), (s) => {
     S.logs = new Map(s.docs.map((d) => { const v = d.data(); return [`${v.routineId}|${v.date}`, v.status]; })); renderAll();
@@ -1445,7 +1470,7 @@ function renderDaybar() {
 
   let done = 0, total = 0, txt = "";
   if (e === "routine") {
-    const rs = routinesOn(S.date); total = rs.length; done = rs.filter((r) => S.logs.get(`${r.id}|${S.date}`)).length;
+    const rs = routinesOn(S.date); total = rs.length; done = rs.filter((r) => rKept(r, S.date)).length;
     txt = total ? `오늘 지킨 루틴 ${done}/${total}` : "";
   } else if (e === "track") {
     const st = weekStats(ws); done = st.overall.done; total = st.overall.total; txt = total ? `달성률 ${st.overall.rate}%` : "";
@@ -1485,6 +1510,16 @@ function occursOn(t, d) {
   if (!isRep(t)) return d >= t.date && d <= (isMulti(t) ? t.endDate : t.date);
   return d >= t.date && (!t.repeatEnd || d <= t.repeatEnd) && t.repeat.includes(parseYmd(d).getDay()) && !(t.skip || []).includes(d);
 }
+// 반복 일정이 지금까지 몇 번째(회차)인지: 건너뛴 날은 세지 않음
+const _no = new Map();
+function occNo(t) {
+  if (!isRep(t) || !t._occ) return 0;
+  const key = [t.id, t._occ, t.date, t.repeat.join(""), t.repeatEnd || "", (t.skip || []).join(",")].join("|");
+  if (_no.has(key)) return _no.get(key);
+  let n = 0; for (let d = t.date, i = 0; d <= t._occ && i < 3700; d = addDays(d, 1), i++) if (occursOn(t, d)) n++;
+  if (_no.size > 5000) _no.clear(); _no.set(key, n); return n;
+}
+const rnBadge = (t) => { const n = occNo(t); return n ? h("span", { class: "rn", title: n + "번째 반복" }, n + "회차") : null; };
 const occ = (t, d) => {
   if (isRep(t)) return { ...t, _occ: d, done: (t.doneDates || []).includes(d) };
   if (isMulti(t)) { const o = { ...t, _prev: d > t.date, _next: d < t.endDate }; if (kindOf(t) === "timed") { o.vs = o._prev ? 0 : t.start; o.ve = o._next ? 1440 : t.end; } return o; }
@@ -1492,7 +1527,7 @@ const occ = (t, d) => {
 };
 const eventsOn = (d) => S.tasks.filter((t) => occursOn(t, d)).map((t) => occ(t, d)).sort(cmpEv);
 function occBetween(a, b) { const out = []; for (let d = a; d <= b; d = addDays(d, 1)) out.push(...eventsOn(d)); return out; }
-const repLabel = (t) => (isRep(t) ? "매주 " + [1, 2, 3, 4, 5, 6, 0].filter((x) => t.repeat.includes(x)).map((x) => DOW[x]).join("") : "");
+const repLabel = (t) => (isRep(t) ? "매주 " + [0, 1, 2, 3, 4, 5, 6].filter((x) => t.repeat.includes(x)).map((x) => DOW[x]).join("") : "");
 const inGrid = (t) => kindOf(t) === "timed" && t.end != null;
 
 function renderPlan() {
@@ -1505,9 +1540,9 @@ function evChip(t) {
   const k = kindOf(t), c = " col-" + (t.color || "c0") + (k === "reminder" && t.done ? " done" : "");
   if (k === "reminder") {
     const chk = h("button", { class: "rchk" + (t.done ? " on" : ""), type: "button", "aria-label": "완료", onclick: (e) => { e.stopPropagation(); toggleDone(t, chk); } }, t.done ? "✓" : "");
-    return h("div", { class: "ev rem" + c }, chk, h("button", { class: "rt", type: "button", onclick: (e) => { e.stopPropagation(); openTaskEditor(t); } }, t.title));
+    return h("div", { class: "ev rem" + c }, chk, h("button", { class: "rt", type: "button", onclick: (e) => { e.stopPropagation(); openTaskEditor(t); } }, t.title, rnBadge(t)));
   }
-  return h("button", { class: "ev " + (k === "timed" ? "timed" : "allday") + c, type: "button", onclick: (e) => { e.stopPropagation(); openTaskEditor(t); } }, t.title);
+  return h("button", { class: "ev " + (k === "timed" ? "timed" : "allday") + c, type: "button", onclick: (e) => { e.stopPropagation(); openTaskEditor(t); } }, t.title, rnBadge(t));
 }
 function dropOnDate(d) {
   return (e) => {
@@ -1522,20 +1557,24 @@ function dropOnDate(d) {
 const compactOn = () => S.mcompact && !mqDesk.matches && S.view === "month" && effTab() === "plan";
 function setCompact(v) { S.mcompact = v; renderAll(); }
 // 이어지는 바를 칸 위에 올리기: 바 높이(두 줄 필요하면 두 줄)를 재서 칸의 빈 자리(.bsp) 높이를 맞춘 뒤 위치를 잡음
-function layoutBars(grid, cells, rowInfo) {
+function layoutBars(grid, cells, rowInfo, compact) {
   const made = [];
   rowInfo.forEach((ri, r) => {
-    const lh = new Array(ri.lanes).fill(0);
+    const lh = new Array(ri.lanes).fill(compact ? 2 : 0);
     ri.segs.forEach((g) => {
-      const c0 = cells[r * 7 + g.sc], c1 = cells[r * 7 + g.ec], t = g.t, k = kindOf(t);
-      const l = c0.offsetLeft + (g.s ? 3 : 0), w = c1.offsetLeft + c1.offsetWidth - c0.offsetLeft - (g.s ? 3 : 0) - (g.e ? 3 : 0);
-      const label = (k === "timed" && g.s && t.start != null ? fmtMin(t.start) + " " : "") + t.title;
-      const bar = h("button", { class: "mbar col-" + (t.color || "c0") + (g.s ? " s" : "") + (g.e ? " e" : ""), type: "button", draggable: isRep(t) ? "false" : "true",
-        onclick: (e) => { e.stopPropagation(); openTaskEditor(t); } }, label);
-      bar.addEventListener("dragstart", (e) => { S.dragKind = "task"; S.dragId = t.id; e.dataTransfer.setData("text/plain", t.id); e.dataTransfer.effectAllowed = "move"; });
-      bar.addEventListener("dragend", () => { S.dragId = null; S.dragKind = null; });
+      const c0 = cells[r * 7 + g.sc], c1 = cells[r * 7 + g.ec], t = g.t, k = kindOf(t), inset = compact ? 2 : 3;
+      const l = c0.offsetLeft + (g.s ? inset : 0), w = c1.offsetLeft + c1.offsetWidth - c0.offsetLeft - (g.s ? inset : 0) - (g.e ? inset : 0);
+      let bar;
+      if (compact) bar = h("i", { class: "mbar mini col-" + (t.color || "c0") });                // 간소화: 얇은 긴 바(글자 없음)
+      else {
+        const label = (k === "timed" && g.s && t.start != null ? fmtMin(t.start) + " " : "") + t.title;
+        bar = h("button", { class: "mbar col-" + (t.color || "c0") + (g.s ? " s" : "") + (g.e ? " e" : ""), type: "button", draggable: isRep(t) ? "false" : "true",
+          onclick: (e) => { e.stopPropagation(); openTaskEditor(t); } }, label);
+        bar.addEventListener("dragstart", (e) => { S.dragKind = "task"; S.dragId = t.id; e.dataTransfer.setData("text/plain", t.id); e.dataTransfer.effectAllowed = "move"; });
+        bar.addEventListener("dragend", () => { S.dragId = null; S.dragKind = null; });
+      }
       bar.style.left = l + "px"; bar.style.width = w + "px"; bar.style.top = "0px";
-      grid.append(bar); lh[g.lane] = Math.max(lh[g.lane], bar.offsetHeight); made.push({ bar, g, r, c0 });
+      grid.append(bar); if (!compact) lh[g.lane] = Math.max(lh[g.lane], bar.offsetHeight); made.push({ bar, g, r, c0 });
     });
     for (let c = 0; c < 7; c++) cells[r * 7 + c].querySelectorAll(".bsp").forEach((sp) => { sp.style.height = lh[+sp.dataset.l] + "px"; });
   });
@@ -1554,7 +1593,7 @@ function renderMonth() {
   for (let i = 0; i < 7; i++) { const dw = (WEEK_START + i) % 7; grid.append(h("div", { class: "mh" + (dw === 0 ? " sun" : dw === 6 ? " sat" : "") }, dowLabel(i))); }
   // 며칠에 걸친 일정: 주(행)마다 가로로 이어지는 바를 만들고, 칸에는 자리(.bsp)만 비워 둠
   const rowInfo = [];
-  if (!compact) for (let r = 0; r < rows; r++) {
+  for (let r = 0; r < rows; r++) {
     const rs = addDays(start, r * 7), re = addDays(rs, 6), seen = new Map();
     for (let c = 0; c < 7; c++) eventsOn(addDays(rs, c)).forEach((t) => { if (isMulti(t) && !seen.has(t.id)) seen.set(t.id, t); });
     const segs = [...seen.values()].map((t) => ({ t, sc: Math.max(0, diffDays(rs, t.date)), ec: Math.min(6, diffDays(rs, t.endDate)), s: t.date >= rs, e: t.endDate <= re }))
@@ -1568,8 +1607,9 @@ function renderMonth() {
     const cell = h("div", { class: "mcell" + (inMonth ? "" : " out") + (d === today ? " today" : "") + (compact && d === S.date ? " sel" : ""),
       onclick: () => { if (compact) { S.date = d; renderAll(); } else openDaySheet(d); } },
       h("div", { class: "num " + wdClass(dw, hs) }, parseYmd(d).getDate()));
-    const list = eventsOn(d).filter((t) => compact || !isMulti(t)), ri = rowInfo[Math.floor(k / 7)], nl = ri ? ri.lanes : 0;
+    const list = eventsOn(d).filter((t) => !isMulti(t)), ri = rowInfo[Math.floor(k / 7)], nl = ri ? ri.lanes : 0;
     if (compact) {
+      for (let i = 0; i < nl; i++) cell.append(h("div", { class: "bsp mini", "data-l": i }));
       const bars = list.filter((t) => !isRem(t)), rems = list.filter(isRem);
       bars.slice(0, 3).forEach((t) => cell.append(h("i", { class: "mk " + (kindOf(t) === "timed" ? "t" : "a") + " col-" + (t.color || "c0") })));
       if (rems.length) cell.append(h("div", { class: "mkdots" }, rems.slice(0, 6).map((t) => h("i", { class: "mk r col-" + (t.color || "c0") + (t.done ? " done" : "") }))));
@@ -1584,7 +1624,7 @@ function renderMonth() {
     cell.addEventListener("drop", dropOnDate(d));
     grid.append(cell); cells.push(cell);
   }
-  if (!compact) layoutBars(grid, cells, rowInfo);
+  layoutBars(grid, cells, rowInfo, compact);
   if (compact) {
     const dd = parseYmd(S.date), hs = holidaysOf(S.date);
     $("#mdTitle").textContent = `${dd.getMonth() + 1}월 ${dd.getDate()}일 (${DOW[dd.getDay()]})` + (S.date === todayStr() ? " · 오늘" : "");
@@ -1611,7 +1651,7 @@ function placeBlocks(host, evts, s0, HH) {
   flush();
   placed.forEach(({ t, s, e, c, n }) => {
     const top = ((s - s0 * 60) / 60) * HH, height = Math.max(((e - s) / 60) * HH - 1, 16);
-    const kids = [h("b", {}, t.title)];
+    const kids = [h("b", {}, t.title, rnBadge(t))];
     if (height >= 34) kids.push(h("small", {}, t._prev ? "이어서" : fmtMin(t.start)));
     const blk = h("div", { class: "blk col-" + (t.color || "c0") + (t._prev ? " cont-prev" : "") + (t._next ? " cont-next" : ""),
       style: `top:${top}px;height:${height}px;left:${(c / n) * 100}%;width:calc(${100 / n}% - 1px)`, draggable: isRep(t) ? null : "true",
@@ -1765,7 +1805,7 @@ function drawDayRows(box, date, back) {
     if (k === "timed") label = t.endDate ? `${fmtMin(t.start)} → ${shortDate(t.endDate)} ${fmtMin(t.end)}` : fmtMin(t.start) + (t.end != null ? "–" + fmtMin(t.end) : "");
     else if (r) label = "리마인더" + (t.start != null ? " " + fmtMin(t.start) : "");
     else label = "종일" + (isMulti(t) ? " ~" + shortDate(t.endDate) : "");
-    if (isRep(t)) label += " · ↻" + repLabel(t).replace("매주 ", "");
+    if (isRep(t)) label += " · ↻" + repLabel(t).replace("매주 ", "") + (occNo(t) ? " · " + occNo(t) + "회차" : "");
     box.append(h("div", { class: "prop col-" + (t.color || "c0") }, chk,
       h("button", { class: "evt", type: "button", onclick: () => openTaskEditor(t, false, back), style: r && t.done ? "color:var(--sub);text-decoration:line-through" : "" }, h("i", { class: "sw" }), t.title),
       h("span", { class: "t" }, label)));
@@ -1897,11 +1937,11 @@ function openTaskEditor(t, isNew = false, back = null) {
   const repHint = h("div", { class: "sub", style: "font-size:12px;margin-top:6px" });
   const drawRep = () => {
     repWrap.textContent = "";
-    [1, 2, 3, 4, 5, 6, 0].forEach((dw) => repWrap.append(h("button", { type: "button", class: rep.has(dw) ? "on" : "", "data-dw": String(dw),
+    [0, 1, 2, 3, 4, 5, 6].forEach((dw) => repWrap.append(h("button", { type: "button", class: rep.has(dw) ? "on" : "", "data-dw": String(dw),
       onclick: () => { if (rep.has(dw)) rep.delete(dw); else rep.add(dw); drawRep(); } }, DOW[dw])));
     endBox2.classList.toggle("hidden", !rep.size); syncEndDate();
     dateLbl.textContent = rep.size ? "시작 날짜 (이 날부터 반복)" : "날짜 (비워 두면 아이디어로 남아요)";
-    repHint.textContent = rep.size ? "매주 " + [1, 2, 3, 4, 5, 6, 0].filter((x) => rep.has(x)).map((x) => DOW[x]).join("·") + " 에 계속 표시돼요" : "요일을 고르면 매주 그 요일에 시간표에 고정돼요";
+    repHint.textContent = rep.size ? "매주 " + [0, 1, 2, 3, 4, 5, 6].filter((x) => rep.has(x)).map((x) => DOW[x]).join("·") + " 에 계속 표시돼요" : "요일을 고르면 매주 그 요일에 시간표에 고정돼요";
   };
   drawRep();
   const repQuick = h("div", { class: "optrow", style: "margin:6px 0 0" },
@@ -1949,7 +1989,7 @@ function openTaskEditor(t, isNew = false, back = null) {
     } else if (k === "reminder") start = tfS.get();
     if (k === "allday" && ed && ed > date) endDate = ed;
     if ((k !== "allday" || rep.size) && !date) date = S.date;
-    const days = [1, 2, 3, 4, 5, 6, 0].filter((x) => rep.has(x));
+    const days = [0, 1, 2, 3, 4, 5, 6].filter((x) => rep.has(x));
     return { title, folderId: fFolder.value || null, date, start, end, endDate, color, effort, kind: k === "reminder" ? "reminder" : "event",
       repeat: days.length ? days : null, repeatEnd: days.length && fEnd.value ? fEnd.value : null };
   };
@@ -2028,7 +2068,7 @@ function guessSlot(title) {
   return null;
 }
 function chainOf(r, date) {
-  const kept = (d) => S.logs.get(`${r.id}|${d}`); let d = date, n = 0;
+  const kept = (d) => rKept(r, d); let d = date, n = 0;
   if (!kept(d)) d = addDays(d, -1);
   for (let i = 0; i < 90; i++) {
     if (routineApplies(r, parseYmd(d).getDay())) { if (kept(d)) n++; else break; }
@@ -2064,14 +2104,14 @@ function renderRoutine() {
   else if (rs.length > 1) list.append(h("div", { class: "hint", style: "margin:2px 2px 0" }, "루틴을 꾹 눌러서(PC는 끌어서) 같은 시간대 안에서 순서를 바꿀 수 있어요"));
   SLOTS.forEach(([k, label]) => {
     const items = rs.filter((r) => (r.slot || "morning") === k);
-    const kept = items.filter((r) => S.logs.get(`${r.id}|${date}`)).length;
+    const kept = items.filter((r) => rKept(r, date)).length;
     const sec = h("div", { class: "rsec" }, h("div", { class: "sec-h" }, h("span", {}, label), h("span", {}, items.length ? `${kept}/${items.length}` : "")));
     if (!items.length) sec.append(h("div", { class: "empty" }, "이 시간대 루틴 없음"));
     items.forEach((r) => sec.append(routineRow(r, date, low)));
     if (items.length > 1) makeSortable(sec, ".routine", (ids) => reorderKeys("routines", "order", items, ids, (x) => x.order ?? x.createdAt ?? 0));
     list.append(sec);
   });
-  renderMeals();
+  renderMeals(); renderWork();
 }
 /* =========================================================
    식단 기록 (루틴 화면 오른쪽 / 모바일은 맨 아래)  meals: {date, slot, snack, text, createdAt}
@@ -2126,12 +2166,90 @@ function openMealEditor(m) {
   setTimeout(() => fT.focus(), 50);
 }
 
+/* =========================================================
+   운동 기록 (루틴 화면 오른쪽 '운동' 탭)  workouts: {date, name, parts[], memo, done, doneAt, createdAt}
+   루틴에서 '운동 기록과 연결'을 켠 항목(routine.workout)은 그날 운동의 체크 비율만큼 채워지고, 전부 체크하면 완료
+   ========================================================= */
+const PARTS = ["팔", "어깨", "가슴", "등", "복부", "엉덩이", "허벅지", "종아리", "전신", "유산소"];
+const wkOf = (d) => S.workouts.filter((w) => w.date === d);
+function rInfo(r, d) {   // 루틴의 그날 상태: st = full | planb | part | undefined, frac = 지킨 비율(0~1)
+  if (r.workout) { const w = wkOf(d); if (w.length) { const k = w.filter((x) => x.done).length; return { st: k === w.length ? "full" : k ? "part" : undefined, frac: k / w.length, n: w.length, k, linked: true }; } }
+  const st = S.logs.get(`${r.id}|${d}`); return { st, frac: st ? 1 : 0, linked: false };
+}
+const rKept = (r, d) => { const st = rInfo(r, d).st; return !!st && st !== "part"; };
+const fmtN = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+function gotoWork() { S.rbox = "work"; renderAll(); toast("운동 기록에서 체크하면 이 루틴이 채워져요"); const b = $("#mealBox"); if (b && b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", block: "start" }); }
+$("#rbTabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-b]"); if (!b) return; S.rbox = b.dataset.b; renderWork(); });
+function toggleWorkout(w, el) {
+  const to = !w.done;
+  updateDoc(dref("workouts", w.id), { done: to, doneAt: to ? Date.now() : null });
+  if (to) { vibrate(20); const rest = wkOf(w.date).filter((x) => x.id !== w.id && !x.done); if (!rest.length && el) { const r = el.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2, 14); } }
+}
+function addWorkout() {
+  const name = $("#wInput").value.trim(); if (!name || !S.uid) { $("#wInput").focus(); return; }
+  const parts = PARTS.filter((p) => S.wParts.has(p));
+  addDoc(col("workouts"), { date: S.date, name, parts, memo: "", done: false, doneAt: null, createdAt: Date.now() });
+  $("#wInput").value = ""; $("#wInput").focus();
+}
+$("#wAdd").onclick = addWorkout;
+$("#wInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) addWorkout(); });
+function renderWork() {
+  $("#rbTabs").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.b === S.rbox));
+  $("#mealPane").classList.toggle("hidden", S.rbox !== "meal"); $("#workPane").classList.toggle("hidden", S.rbox !== "work");
+  if (S.rbox !== "work") return;
+  const d = parseYmd(S.date);
+  $("#workDate").textContent = `${d.getMonth() + 1}/${d.getDate()} (${DOW[d.getDay()]})` + (S.date === todayStr() ? " · 오늘" : "");
+  const list = wkOf(S.date).sort((a, b) => a.createdAt - b.createdAt), k = list.filter((w) => w.done).length;
+  const sum = $("#workSum"); sum.textContent = "";
+  if (list.length) sum.append(h("div", { class: "wsum" }, `${k}/${list.length} 완료`, h("div", { class: "track" }, h("i", { style: `width:${Math.round((k / list.length) * 100)}%;background:var(--g)` }))));
+  const pw = $("#wParts"); pw.textContent = ""; pw.append(h("span", { class: "lab" }, "부위"));
+  PARTS.forEach((p) => pw.append(h("button", { class: "chip" + (S.wParts.has(p) ? " on" : ""), type: "button", onclick: () => { S.wParts.has(p) ? S.wParts.delete(p) : S.wParts.add(p); renderWork(); } }, p)));
+  const names = [...new Set(S.workouts.map((w) => w.name))].slice(0, 60); $("#wNames").textContent = ""; names.forEach((n) => $("#wNames").append(h("option", { value: n })));
+  const box = $("#workList"); box.textContent = "";
+  if (!list.length) {
+    box.append(h("div", { class: "empty" }, "이 날 운동 기록이 없어요"));
+    const prev = wkOf(addDays(S.date, -1));
+    if (prev.length) box.append(h("button", { class: "txtbtn", type: "button", onclick: () => prev.forEach((w) => addDoc(col("workouts"), { date: S.date, name: w.name, parts: w.parts || [], memo: w.memo || "", done: false, doneAt: null, createdAt: Date.now() })) }, `어제 운동 ${prev.length}개 가져오기`));
+  }
+  const keyOf = (w) => (w.parts && w.parts[0]) || "기타", order = (x) => (PARTS.indexOf(x) < 0 ? 99 : PARTS.indexOf(x));
+  const groups = new Map(); list.forEach((w) => (groups.get(keyOf(w)) || groups.set(keyOf(w), []).get(keyOf(w))).push(w));
+  [...groups.entries()].sort((a, b) => order(a[0]) - order(b[0])).forEach(([part, ws]) => {
+    const g = h("div", { class: "wgroup" }, h("div", { class: "sec-h", style: "margin:0 0 2px" }, h("span", {}, part), h("span", {}, `${ws.filter((x) => x.done).length}/${ws.length}`)));
+    ws.forEach((w) => {
+      const chk = h("button", { class: "check" + (w.done ? " on" : ""), type: "button", "aria-label": "완료", onclick: () => toggleWorkout(w, chk) }, w.done ? "✓" : "");
+      const sub = [(w.parts || []).length > 1 ? w.parts.join("·") : null, w.memo || null].filter(Boolean).join("  ");
+      g.append(h("div", { class: "wrow" + (w.done ? " done" : "") }, chk, h("button", { class: "wn", type: "button", onclick: () => openWorkoutEditor(w) }, w.name, sub ? h("small", {}, sub) : null)));
+    });
+    box.append(g);
+  });
+  const lk = $("#workLink"); lk.textContent = "";
+  if (S.routines.some((r) => r.workout)) lk.append(h("div", { class: "hint", style: "margin-top:12px" }, "루틴의 ‘운동’ 항목과 연결돼 있어요. 여기서 체크한 만큼 루틴 화면이 채워져요."));
+  else lk.append(h("div", { style: "margin-top:12px" }, h("button", { class: "btn ghost small", type: "button", onclick: () => { addDoc(col("routines"), { title: "운동", planB: "", days: [], slot: "evening", catId: null, workout: true, createdAt: Date.now(), order: Date.now() }); toast("루틴에 ‘운동’ 항목을 추가했어요"); } }, "루틴에 ‘운동’ 항목 추가 (연동)"),
+    h("div", { class: "hint" }, "이미 있는 루틴은 루틴 편집에서 ‘운동 기록과 연결’을 켜도 돼요.")));
+}
+function openWorkoutEditor(w) {
+  const parts = new Set(w.parts || []);
+  const fN = h("input", { type: "text", value: w.name }), fM = h("input", { type: "text", value: w.memo || "", placeholder: "예: 3세트 × 12회, 20분" });
+  const pw = h("div", { class: "optrow", style: "margin:0" });
+  const draw = () => { pw.textContent = ""; PARTS.forEach((p) => pw.append(h("button", { class: "chip" + (parts.has(p) ? " on" : ""), type: "button", onclick: () => { parts.has(p) ? parts.delete(p) : parts.add(p); draw(); } }, p))); };
+  draw();
+  openModal(h("div", {}, h("h3", {}, "운동 편집"),
+    h("div", { class: "field" }, h("label", {}, "운동명"), fN),
+    h("div", { class: "field" }, h("label", {}, "부위 (여러 개 가능)"), pw),
+    h("div", { class: "field" }, h("label", {}, "메모 (세트·횟수·시간, 선택)"), fM),
+    h("div", { class: "actions" },
+      h("button", { class: "btn", type: "button", onclick: () => { const name = fN.value.trim(); if (!name) { fN.focus(); return; } closeModal(); updateDoc(dref("workouts", w.id), { name, memo: fM.value.trim(), parts: PARTS.filter((p) => parts.has(p)) }); } }, "저장"),
+      h("button", { class: "btn ghost", type: "button", onclick: closeModal }, "취소"),
+      h("button", { class: "btn danger", type: "button", onclick: () => { closeModal(); deleteDoc(dref("workouts", w.id)); } }, "삭제"))));
+  setTimeout(() => fN.focus(), 50);
+}
+
 function routineRow(r, date, low) {
-  const st = S.logs.get(`${r.id}|${date}`), hasB = !!(r.planB && r.planB.trim()), useB = low && hasB;
-  const chk = h("button", { class: "check" + (st === "full" ? " on" : st === "planb" ? " b" : ""), type: "button",
-    onclick: () => setLog(r.id, date, useB ? "planb" : "full", chk) }, st === "full" ? "✓" : st === "planb" ? "B" : "");
+  const info = rInfo(r, date), st = info.st, hasB = !!(r.planB && r.planB.trim()) && !info.linked, useB = low && hasB;
+  const chk = h("button", { class: "check" + (st === "full" ? " on" : st === "planb" ? " b" : st === "part" ? " part" : ""), type: "button", style: st === "part" ? `--p:${info.frac}` : null,
+    onclick: () => (info.linked ? gotoWork() : setLog(r.id, date, useB ? "planb" : "full", chk)) }, st === "full" ? "✓" : st === "planb" ? "B" : "");
   const cat = S.cats.find((c) => c.id === r.catId), chain = chainOf(r, date);
-  const sub = [useB ? "원래 루틴: " + r.title : null, cat ? cat.name : null, chain >= 2 ? `연속 ${chain}일` : null].filter(Boolean).join(" · ");
+  const sub = [useB ? "원래 루틴: " + r.title : null, info.linked ? `운동 ${info.k}/${info.n}` : null, cat ? cat.name : null, chain >= 2 ? `연속 ${chain}일` : null].filter(Boolean).join(" · ");
   const item = h("div", { class: "routine", "data-id": r.id }, h("div", { class: "rhead" }, chk,
     h("button", { type: "button", onclick: () => openRoutineEditor(r) }, h("span", { class: "rtitle" }, useB ? r.planB : r.title), sub ? h("span", { class: "rsub" }, sub) : null),
     h("button", { class: "txtbtn", type: "button", onclick: () => openRoutineEditor(r) }, "⋯")));
@@ -2141,8 +2259,8 @@ function routineRow(r, date, low) {
   }
   const strip = h("div", { class: "strip" });
   for (let i = 6; i >= 0; i--) {
-    const dd = addDays(date, -i), on = routineApplies(r, parseYmd(dd).getDay()), s = S.logs.get(`${r.id}|${dd}`);
-    strip.append(h("span", { class: "sq" + (s === "full" ? " full" : s === "planb" ? " planb" : on ? "" : " off") + (i === 0 ? " today" : ""), title: dd }));
+    const dd = addDays(date, -i), on = routineApplies(r, parseYmd(dd).getDay()), inf = rInfo(r, dd), s = inf.st;
+    strip.append(h("span", { class: "sq" + (s === "full" ? " full" : s === "planb" ? " planb" : s === "part" ? " part" : on ? "" : " off") + (i === 0 ? " today" : ""), style: s === "part" ? `--p:${inf.frac}` : null, title: dd }));
   }
   item.append(strip);
   return item;
@@ -2152,6 +2270,8 @@ $("#addRoutine").onclick = () => openRoutineEditor(null);
 function openRoutineEditor(r) {
   const isNew = !r, d = r || { title: "", days: [], planB: "", slot: "morning", catId: null };
   let days = d.days && d.days.length ? [...d.days] : [0, 1, 2, 3, 4, 5, 6], slot = d.slot || "morning", slotTouched = !isNew;
+  let wk = !!d.workout;
+  const wkBtn = h("button", { type: "button", class: "chip" + (wk ? " on" : ""), onclick: () => { wk = !wk; wkBtn.classList.toggle("on", wk); } }, "운동 기록과 연결");
   const fTitle = h("input", { type: "text", value: d.title, placeholder: "예: 물 한 컵 마시기" });
   const fB = h("input", { type: "text", value: d.planB || "", placeholder: "예: 한 모금만" });
   const fCat = h("select", {}, h("option", { value: "" }, "분류 없음"), catsSorted().map((c) => h("option", { value: c.id }, c.name)));
@@ -2162,7 +2282,7 @@ function openRoutineEditor(r) {
   drawSlot();
   fTitle.addEventListener("input", () => { if (slotTouched) return; const g = guessSlot(fTitle.value); if (g && g !== slot) { slot = g; drawSlot(); } });
   const daysWrap = h("div", { class: "days" });
-  const draw = () => { daysWrap.textContent = ""; [1, 2, 3, 4, 5, 6, 0].forEach((v) => daysWrap.append(
+  const draw = () => { daysWrap.textContent = ""; [0, 1, 2, 3, 4, 5, 6].forEach((v) => daysWrap.append(
     h("button", { type: "button", class: days.includes(v) ? "on" : "", onclick: () => { days = days.includes(v) ? days.filter((x) => x !== v) : [...days, v]; draw(); } }, DOW[v]))); };
   draw();
   openModal(h("div", {},
@@ -2171,11 +2291,12 @@ function openRoutineEditor(r) {
     h("div", { class: "field" }, h("label", {}, "시간대"), slotWrap),
     h("div", { class: "field" }, h("label", {}, "카테고리"), fCat),
     h("div", { class: "field" }, h("label", {}, "반복 요일"), daysWrap),
+    h("div", { class: "field" }, h("label", {}, "운동 탭 연동 (그날 운동 체크 비율만큼 채워지고, 다 하면 완료)"), wkBtn),
     h("div", { class: "field" }, h("label", {}, "Plan B (컨디션이 안 좋은 날의 최소 버전)"), fB),
     h("div", { class: "actions" },
       h("button", { class: "btn", type: "button", onclick: () => {
         const title = fTitle.value.trim(); if (!title) { fTitle.focus(); return; }
-        const payload = { title, planB: fB.value.trim(), days: days.length === 7 ? [] : days, slot, catId: fCat.value || null };
+        const payload = { title, planB: fB.value.trim(), days: days.length === 7 ? [] : days, slot, catId: fCat.value || null, workout: wk };
         closeModal();
         if (isNew) addDoc(col("routines"), { ...payload, createdAt: Date.now(), order: Date.now() }); else updateDoc(dref("routines", r.id), payload);
       } }, "저장"),
@@ -2229,7 +2350,7 @@ function weekStats(ws) {
   const days = dates.map((d) => {
     const future = d > today; let kept = 0, sched = 0, ts = [];
     if (!future) {
-      routinesOn(d).forEach((r) => { sched++; const o = rr.get(r.id), s = S.logs.get(`${r.id}|${d}`); o.sched++; if (s) { kept++; o.kept++; if (s === "planb") o.planb++; } });
+      routinesOn(d).forEach((r) => { sched++; const o = rr.get(r.id), inf = rInfo(r, d); o.sched++; if (inf.frac > 0) { kept += inf.frac; o.kept += inf.frac; if (inf.st === "planb") o.planb++; } });
       ts = eventsOn(d).filter(isRem);
     }
     const tdone = ts.filter((t) => t.done).length, total = sched + ts.length, done = kept + tdone;
@@ -2255,7 +2376,7 @@ function barRow(label, done, total, o = {}) {
     h("div", { class: "l1" },
       o.caret != null ? h("button", { class: "txtbtn", type: "button", onclick: o.onclick, style: "padding:0 4px" }, o.caret ? "▾" : "▸") : null,
       h("span", { class: "nm" }, label),
-      h("span", { class: "num" }, `${done}/${total}`),
+      h("span", { class: "num" }, `${fmtN(done)}/${total}`),
       h("span", { class: "tier", style: `color:${t.color === "var(--line)" ? "var(--sub)" : t.color}` }, (rate == null ? "" : rate + "% ") + (t.star ? "★ " : "") + t.label)),
     h("div", { class: "track" }, h("i", { style: `width:${rate || 0}%;background:${t.color}` })));
 }
