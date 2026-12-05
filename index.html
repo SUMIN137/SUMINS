@@ -272,7 +272,8 @@
     overflow: hidden; white-space: normal; overflow-wrap: anywhere; text-align: left; position: relative; } /* 줄임표(...) 없이 여러 줄로 */
   .rn { font-size: .72em; font-weight: 400; margin-left: 3px; opacity: .65; white-space: nowrap; letter-spacing: -.2px; }
   .ev.allday { background: var(--ef, var(--c0)); color: var(--et, var(--ink)); }
-  .mbar { position: absolute; z-index: 1; box-sizing: border-box; padding: 1px 4px 0; font-size: 11px; line-height: var(--lh); max-height: calc(var(--lh) * 2em + 1px); text-overflow: clip; text-align: left;
+  .mbar { position: absolute; z-index: 1; box-sizing: border-box; padding: 1px 4px; font-size: 11px; line-height: var(--lh); max-height: calc(var(--lh) * 2em + 2px); text-overflow: clip;
+    display: flex; align-items: safe center; justify-content: center; text-align: center; /* 바 안에서 글자 가로·세로 중앙 */
     white-space: normal; overflow-wrap: anywhere; overflow: hidden; background: var(--ef, var(--c0)); color: var(--et, var(--ink)); }
   .mbar.s { border-top-left-radius: 4px; border-bottom-left-radius: 4px; } .mbar.e { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
   .bsp { margin-top: 2px; } .bsp.mini { margin-top: 3px; }
@@ -320,7 +321,7 @@
   .mdhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   #mdTitle { margin: 6px 0; font-size: 16px; }
   #mdHol { font-size: 12px; color: var(--sub); }
-  @container mg (max-width: 599px) { .mcell { min-height: 92px; padding: 2px; } .ev, .mbar { --lh: 1.2; font-size: 8px; padding: 1px 2px 0; } .ev.timed { padding-left: 7px; } .ev.timed::before { left: 2px; width: 1.5px; } .hol { font-size: 7px; } .mmore { font-size: 7.5px; } }
+  @container mg (max-width: 599px) { .mcell { min-height: 92px; padding: 2px; } .ev, .mbar { --lh: 1.2; font-size: 8px; padding: 1px 2px 0; } .mbar { padding: 1px 2px; } .ev.timed { padding-left: 7px; } .ev.timed::before { left: 2px; width: 1.5px; } .hol { font-size: 7px; } .mmore { font-size: 7.5px; } }
 
   /* 주간: 월~일 7열 압축 시간표 (가로 스크롤 없음) */
   .wkwrap { position: relative; overflow-y: auto; overflow-x: hidden; max-height: calc(100dvh - 230px); min-height: 320px; border: 1px solid var(--line);
@@ -364,11 +365,13 @@
   .optrow { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; align-items: center; }
   .optrow .lab { font-size: 12px; color: var(--sub); min-width: 40px; }
   .filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; align-items: center; }
-  .eitem { display: block; width: 100%; padding: 12px 4px; border-bottom: 1px solid var(--line); text-align: left; }
   .eitem:hover { background: var(--hover); }
   .eitem .ex { font-size: 16px; font-weight: 600; word-break: break-word; }
   .eitem .em { font-size: 14px; color: var(--ink); margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
-  .qitem { display: block; width: 100%; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .qitem, .eitem { display: flex; align-items: flex-start; gap: 6px; width: 100%; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+  .qbody { flex: 1; min-width: 0; text-align: left; padding: 2px 0; }
+  .star { flex: none; width: 28px; height: 28px; font-size: 20px; line-height: 28px; text-align: center; color: var(--sub); }
+  .star.on { color: #f2b200; }
   .qitem:hover { background: var(--hover); }
   .qtext { white-space: pre-wrap; word-break: break-word; font-size: 15px; }
   .qmeta { font-size: 12px; color: var(--sub); margin-top: 5px; }
@@ -388,6 +391,22 @@
   .catbar { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0 4px; align-items: center; }
   .rcols { display: block; }
   .rbtabs { margin-bottom: 10px; }
+  .hm { margin: 2px 0 14px; max-width: 290px; }
+  .hmh { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--sub); margin-bottom: 3px; }
+  .hmh button { padding: 0 7px; font-size: 15px; line-height: 1.2; color: var(--sub); } .hmh .ttl { font-weight: 600; color: var(--ink); font-size: 13px; }
+  .hmh .cnt2 { margin-left: auto; font-size: 11px; }
+  .hmg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
+  .hmw { text-align: center; font-size: 9px; color: var(--sub); padding-bottom: 1px; }
+  .hmc { position: relative; height: 27px; border-radius: 5px; font-size: 9.5px; line-height: 1.1; text-align: center; padding-top: 3px; color: var(--sub); cursor: pointer; }
+  .hmc:hover { background: var(--hover); } .hmc.today { color: var(--ink); font-weight: 700; } .hmc.sel { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+  .hmd { display: flex; gap: 2px; justify-content: center; margin-top: 3px; height: 5px; }
+  .hmd i { width: 5px; height: 5px; border-radius: 50%; display: block; box-sizing: border-box; }
+  .hmd .m1 { background: #e3b94f; } .hmd .m2 { background: #6fb27f; } .hmd .m3 { background: #7a9bd8; }
+  .hmd .w1 { background: #5aa56a; } .hmd .w2 { background: #e0a458; } .hmd .w3 { border: 1.2px solid var(--sub); }
+  .hmleg { display: flex; gap: 4px 10px; flex-wrap: wrap; font-size: 10.5px; color: var(--sub); margin-top: 5px; }
+  .hmleg i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 4px; vertical-align: 0; box-sizing: border-box; }
+  .hmleg .m1 { background: #e3b94f; } .hmleg .m2 { background: #6fb27f; } .hmleg .m3 { background: #7a9bd8; }
+  .hmleg .w1 { background: #5aa56a; } .hmleg .w2 { background: #e0a458; } .hmleg .w3 { border: 1.2px solid var(--sub); }
   .wgroup { margin-top: 12px; } .wrow { display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid var(--line); }
   .wrow .wn { flex: 1; min-width: 0; font-size: 14px; word-break: break-word; text-align: left; } .wrow.done .wn { color: var(--sub); text-decoration: line-through; }
   .wrow small { display: block; color: var(--sub); font-size: 11px; } .wsum { margin: 8px 0 4px; font-size: 13px; color: var(--sub); } .wsum .track { margin-top: 4px; }
@@ -590,6 +609,7 @@
         <div id="mealBox">
           <div class="rbtabs"><div class="vseg" id="rbTabs"><button type="button" data-b="meal">식단</button><button type="button" data-b="work">운동</button></div></div>
           <div id="mealPane">
+          <div class="hm" id="mealHm"></div>
           <div class="sec-h first"><span>식단 기록</span><span id="mealDate"></span></div>
           <div class="mealform">
             <button class="slotbtn" id="mSlot" type="button" aria-label="시간대 바꾸기"></button>
@@ -601,6 +621,7 @@
           <div id="mealList"></div>
           </div>
           <div id="workPane" class="hidden">
+            <div class="hm" id="workHm"></div>
             <div class="sec-h first"><span>운동 기록</span><span id="workDate"></span></div>
             <div id="workSum"></div>
             <div class="mealform">
@@ -823,7 +844,7 @@ function openHolMenu() {
    상태
    ========================================================= */
 const S = {
-  uid: null, tasks: [], folders: [], routines: [], cats: [], quotes: [], meals: [], workouts: [], expressions: [], jbox: "quote", eType: "구문", eFilter: "all", eSearch: "", rbox: "meal", wParts: new Set(), mSlot: null, mSnack: false, diary: new Map(), logs: new Map(), days: new Map(),
+  uid: null, tasks: [], folders: [], routines: [], cats: [], quotes: [], meals: [], workouts: [], hmYm: null, expressions: [], jbox: "quote", eType: "구문", eFilter: "all", eSearch: "", rbox: "meal", wParts: new Set(), mSlot: null, mSnack: false, diary: new Map(), logs: new Map(), days: new Map(),
   tab: "plan", view: "month", date: todayStr(),
   open: new Set(JSON.parse(LS.get("openFolders", "[]"))),
   openTrack: new Set(), showArch: false,
@@ -2158,8 +2179,40 @@ function addMeal() {
 }
 $("#mAdd").onclick = addMeal;
 $("#mInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) addMeal(); });
+/* =========================================================
+   식단·운동 히트맵 캘린더: 한 달을 작게 보여주고, 기록한 날에 색 점을 찍어 줌 (날짜를 누르면 그날 기록으로 이동)
+   식단: 아침·점심·저녁 각각 다른 색 점 / 운동: 초록=전부 완료 · 주황=일부 · 빈 동그라미=기록만(체크 없음)
+   ========================================================= */
+const shiftYm = (ym, n) => { const d = parseYmd(ym + "-01"); d.setMonth(d.getMonth() + n); return ymd(d).slice(0, 7); };
+function drawHm(kind) {
+  const el = $(kind === "meal" ? "#mealHm" : "#workHm"); if (!el) return; el.textContent = "";
+  const ym = S.hmYm || S.date.slice(0, 7), fd = parseYmd(ym + "-01"), dim = new Date(fd.getFullYear(), fd.getMonth() + 1, 0).getDate(), lead = fd.getDay();
+  const map = new Map();
+  if (kind === "meal") S.meals.forEach((m) => { if (m.date && m.date.startsWith(ym)) (map.get(m.date) || map.set(m.date, new Set()).get(m.date)).add(m.slot || "morning"); });
+  else S.workouts.forEach((w) => { if (w.date && w.date.startsWith(ym)) { const o = map.get(w.date) || map.set(w.date, { n: 0, k: 0 }).get(w.date); o.n++; if (w.done) o.k++; } });
+  const days = [...map.keys()].length, full = kind === "work" ? [...map.values()].filter((o) => o.k === o.n).length : 0;
+  el.append(h("div", { class: "hmh" },
+    h("button", { type: "button", "aria-label": "이전 달", onclick: () => { S.hmYm = shiftYm(ym, -1); renderAll(); } }, "‹"),
+    h("button", { class: "ttl", type: "button", title: "선택한 날짜의 달로", onclick: () => { S.hmYm = null; renderAll(); } }, `${fd.getFullYear()}년 ${fd.getMonth() + 1}월`),
+    h("button", { type: "button", "aria-label": "다음 달", onclick: () => { S.hmYm = shiftYm(ym, 1); renderAll(); } }, "›"),
+    h("span", { class: "cnt2" }, kind === "meal" ? `기록한 날 ${days}일` : `운동한 날 ${days}일 · 전부 완료 ${full}일`)));
+  const g = h("div", { class: "hmg" });
+  DOW.forEach((n, i) => g.append(h("div", { class: "hmw" + (i === 0 ? " sun" : i === 6 ? " sat" : "") }, n)));
+  for (let i = 0; i < lead; i++) g.append(h("div", {}));
+  for (let n = 1; n <= dim; n++) {
+    const d = ym + "-" + String(n).padStart(2, "0"), v = map.get(d), dots = h("div", { class: "hmd" });
+    if (v) {
+      if (kind === "meal") SLOTS.forEach(([k], i) => { if (v.has(k)) dots.append(h("i", { class: "m" + (i + 1) })); });
+      else dots.append(h("i", { class: v.k === v.n ? "w1" : v.k > 0 ? "w2" : "w3" }));
+    }
+    g.append(h("button", { class: "hmc" + (d === todayStr() ? " today" : "") + (d === S.date ? " sel" : ""), type: "button", "data-d": d, onclick: () => { S.date = d; renderAll(); } }, String(n), dots));
+  }
+  el.append(g, kind === "meal"
+    ? h("div", { class: "hmleg" }, SLOTS.map(([, label], i) => h("span", {}, h("i", { class: "m" + (i + 1) }), label)))
+    : h("div", { class: "hmleg" }, h("span", {}, h("i", { class: "w1" }), "전부 완료"), h("span", {}, h("i", { class: "w2" }), "일부"), h("span", {}, h("i", { class: "w3" }), "체크 없음")));
+}
 function renderMeals() {
-  drawMealForm();
+  drawMealForm(); drawHm("meal");
   const d = parseYmd(S.date);
   $("#mealDate").textContent = `${d.getMonth() + 1}/${d.getDate()} (${DOW[d.getDay()]})` + (S.date === todayStr() ? " · 오늘" : "");
   const box = $("#mealList"); box.textContent = "";
@@ -2221,6 +2274,7 @@ $("#wInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.is
 function renderWork() {
   $("#rbTabs").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.b === S.rbox));
   $("#mealPane").classList.toggle("hidden", S.rbox !== "meal"); $("#workPane").classList.toggle("hidden", S.rbox !== "work");
+  drawHm("work");
   if (S.rbox !== "work") return;
   const d = parseYmd(S.date);
   $("#workDate").textContent = `${d.getMonth() + 1}/${d.getDate()} (${DOW[d.getDay()]})` + (S.date === todayStr() ? " · 오늘" : "");
@@ -2448,6 +2502,8 @@ function renderTrack() {
 /* =========================================================
    일기 탭: 책·영상 등에서 기록하고 싶은 문구 + 출처 + 알게 된 날짜
    ========================================================= */
+const starBtn = (coll, x) => h("button", { class: "star" + (x.star ? " on" : ""), type: "button", "aria-label": x.star ? "즐겨찾기 해제" : "즐겨찾기", title: x.star ? "즐겨찾기 해제" : "맨 위에 고정",
+  onclick: (e) => { e.stopPropagation(); updateDoc(dref(coll, x.id), { star: !x.star }); } }, x.star ? "★" : "☆");
 const QTYPES = ["책", "영상", "기사", "기타"];
 const typeChips = (el, key, onPick) => { el.textContent = ""; QTYPES.forEach((tp) => el.append(h("button", { class: "chip" + (key() === tp ? " on" : ""), type: "button", "data-t": tp, onclick: () => onPick(tp) }, tp))); };
 function renderJournal() {
@@ -2456,12 +2512,13 @@ function renderJournal() {
   ["all", ...QTYPES].forEach((f) => fl.append(h("button", { class: "chip" + (S.qFilter === f ? " on" : ""), type: "button", "data-f": f, onclick: () => { S.qFilter = f; renderAll(); } }, f === "all" ? "전체" : f)));
   const q = S.qSearch.trim().toLowerCase();
   const list = S.quotes.filter((x) => (S.qFilter === "all" || x.type === S.qFilter) && (!q || (x.text + " " + (x.source || "")).toLowerCase().includes(q)))
-    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
+    .sort((a, b) => (!!b.star - !!a.star) || (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));   // ★ 즐겨찾기가 맨 위
   const box = $("#qList"); box.textContent = "";
   if (!list.length) box.append(h("div", { class: "empty" }, S.quotes.length ? "검색 결과가 없어요" : "아직 기록한 문구가 없어요. 위에 적어 보세요."));
-  list.forEach((x) => box.append(h("button", { class: "qitem", type: "button", onclick: () => openQuoteEditor(x) },
-    h("div", { class: "qtext" }, x.text),
-    h("div", { class: "qmeta" }, h("span", { class: "lvl" }, x.type || "기타"), [x.source, x.date ? `알게 된 날 ${x.date}` : null].filter(Boolean).join(" · ")))));
+  list.forEach((x) => box.append(h("div", { class: "qitem" + (x.star ? " starred" : "") }, starBtn("quotes", x),
+    h("button", { class: "qbody", type: "button", onclick: () => openQuoteEditor(x) },
+      h("div", { class: "qtext" }, x.text),
+      h("div", { class: "qmeta" }, h("span", { class: "lvl" }, x.type || "기타"), [x.source, x.date ? `알게 된 날 ${x.date}` : null].filter(Boolean).join(" · "))))));
   renderEnglish();
 }
 $("#qSearch").addEventListener("input", (e) => { S.qSearch = e.target.value; renderAll(); });
@@ -2508,13 +2565,14 @@ function renderEnglish() {
   ["all", ...ETYPES].forEach((f) => fl.append(h("button", { class: "chip" + (S.eFilter === f ? " on" : ""), type: "button", "data-f": f, onclick: () => { S.eFilter = f; renderEnglish(); } }, f === "all" ? "전체" : f)));
   const q = S.eSearch.trim().toLowerCase();
   const list = S.expressions.filter((x) => (S.eFilter === "all" || x.type === S.eFilter) && (!q || ((x.text || "") + " " + (x.meaning || "")).toLowerCase().includes(q)))
-    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
+    .sort((a, b) => (!!b.star - !!a.star) || (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));   // ★ 즐겨찾기가 맨 위
   $("#eCount").textContent = S.expressions.length ? `총 ${S.expressions.length}개` + (list.length !== S.expressions.length ? ` · 표시 ${list.length}개` : "") : "";
   const box = $("#eList"); box.textContent = "";
   if (!list.length) box.append(h("div", { class: "empty" }, S.expressions.length ? "검색 결과가 없어요" : "아직 저장한 영어 표현이 없어요. 위에 적어 보세요."));
-  list.forEach((x) => box.append(h("button", { class: "eitem", type: "button", onclick: () => openExprEditor(x) },
-    h("div", { class: "ex" }, x.text), x.meaning ? h("div", { class: "em" }, x.meaning) : null,
-    h("div", { class: "qmeta" }, h("span", { class: "lvl" }, x.type || "구문"), x.date ? `알게 된 날 ${x.date}` : ""))));
+  list.forEach((x) => box.append(h("div", { class: "eitem" + (x.star ? " starred" : "") }, starBtn("expressions", x),
+    h("button", { class: "qbody", type: "button", onclick: () => openExprEditor(x) },
+      h("div", { class: "ex" }, x.text), x.meaning ? h("div", { class: "em" }, x.meaning) : null,
+      h("div", { class: "qmeta" }, h("span", { class: "lvl" }, x.type || "구문"), x.date ? `알게 된 날 ${x.date}` : "")))));
 }
 $("#eSearch").addEventListener("input", (e) => { S.eSearch = e.target.value; renderEnglish(); });
 $("#eText").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); $("#eMean").focus(); } });
