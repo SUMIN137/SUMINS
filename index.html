@@ -266,18 +266,20 @@
        종일 일정  = 배경이 꽉 찬 가로 바
        시간 일정  = 바 없음, 제목 앞에 작은 점(또는 세로선)
      ========================================================= */
-  .ev { display: block; width: 100%; font-size: 11px; line-height: 1.25; padding: 1px 4px; margin-top: 2px; border-radius: 4px;
+  .ev, .mbar { --lh: 1.25; }
+  .ev { display: block; width: 100%; font-size: 11px; line-height: var(--lh); padding: 1px 4px 0; margin-top: 2px; border-radius: 4px;
+    max-height: calc(var(--lh) * 2em + 1px); text-overflow: clip; /* 최대 2줄, ‘…’ 없이 그냥 잘림 */
     overflow: hidden; white-space: normal; overflow-wrap: anywhere; text-align: left; position: relative; } /* 줄임표(...) 없이 여러 줄로 */
   .rn { font-size: .72em; font-weight: 400; margin-left: 3px; opacity: .65; white-space: nowrap; letter-spacing: -.2px; }
   .ev.allday { background: var(--ef, var(--c0)); color: var(--et, var(--ink)); }
-  .mbar { position: absolute; z-index: 1; box-sizing: border-box; padding: 1px 4px; font-size: 11px; line-height: 1.25; text-align: left;
+  .mbar { position: absolute; z-index: 1; box-sizing: border-box; padding: 1px 4px 0; font-size: 11px; line-height: var(--lh); max-height: calc(var(--lh) * 2em + 1px); text-overflow: clip; text-align: left;
     white-space: normal; overflow-wrap: anywhere; overflow: hidden; background: var(--ef, var(--c0)); color: var(--et, var(--ink)); }
   .mbar.s { border-top-left-radius: 4px; border-bottom-left-radius: 4px; } .mbar.e { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
   .bsp { margin-top: 2px; } .bsp.mini { margin-top: 3px; }
-  .mbar.mini { padding: 0; border-radius: 1px; background: var(--ec, var(--d0)); pointer-events: none; display: block; }
+  .mbar.mini { padding: 0; max-height: none; border-radius: 1px; background: var(--ec, var(--d0)); pointer-events: none; display: block; }
   .ev.timed { padding-left: 9px; color: var(--ink); }
   .ev.timed::before { content: ""; position: absolute; left: 3px; top: 2px; bottom: 2px; width: 2px; min-height: 10px; border-radius: 2px; background: var(--ec, var(--d0)); }
-  .ev.rem { display: flex; align-items: flex-start; gap: 3px; padding: 1px 2px; color: var(--ink); }
+  .ev.rem { display: flex; align-items: flex-start; gap: 3px; padding: 1px 2px 0; color: var(--ink); }
   .rchk { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ec, var(--d0)); flex: none; position: relative; display: grid; place-items: center;
     font-size: 8px; line-height: 1; color: var(--inkfg); background: transparent; text-align: center; }
   .rchk::before { content: ""; position: absolute; inset: -7px; }
@@ -286,7 +288,7 @@
   .ev.rem .rchk { font-size: .8em; width: 1.2em; height: 1.2em; border-width: 1px; margin-top: .1em; }   /* 글자 크기에 맞춰 비례 */
   .ev.done { opacity: .5; text-decoration: line-through; }
   .sun { color: var(--sun) !important; } .sat { color: var(--sat) !important; }
-  .hol { display: block; font-size: 10px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; padding: 0 2px; }
+  .hol { display: block; font-size: 10px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; padding: 0 2px; max-height: 2.4em; overflow: hidden; text-overflow: clip; }
   .hol { font-weight: 700; } .hol.kr, .hol.ca { color: var(--sun); } /* 한국(한글)·캐나다(영어) 모두 같은 굵은 빨강 */
 
   /* 월간 */
@@ -318,7 +320,7 @@
   .mdhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   #mdTitle { margin: 6px 0; font-size: 16px; }
   #mdHol { font-size: 12px; color: var(--sub); }
-  @container mg (max-width: 599px) { .mcell { min-height: 92px; padding: 2px; } .ev, .mbar { font-size: 8px; line-height: 1.2; padding: 1px 2px; } .ev.timed { padding-left: 7px; } .ev.timed::before { left: 2px; width: 1.5px; } .hol { font-size: 7px; } .mmore { font-size: 7.5px; } }
+  @container mg (max-width: 599px) { .mcell { min-height: 92px; padding: 2px; } .ev, .mbar { --lh: 1.2; font-size: 8px; padding: 1px 2px 0; } .ev.timed { padding-left: 7px; } .ev.timed::before { left: 2px; width: 1.5px; } .hol { font-size: 7px; } .mmore { font-size: 7.5px; } }
 
   /* 주간: 월~일 7열 압축 시간표 (가로 스크롤 없음) */
   .wkwrap { position: relative; overflow-y: auto; overflow-x: hidden; max-height: calc(100dvh - 230px); min-height: 320px; border: 1px solid var(--line);
@@ -362,6 +364,10 @@
   .optrow { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; align-items: center; }
   .optrow .lab { font-size: 12px; color: var(--sub); min-width: 40px; }
   .filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; align-items: center; }
+  .eitem { display: block; width: 100%; padding: 12px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+  .eitem:hover { background: var(--hover); }
+  .eitem .ex { font-size: 16px; font-weight: 600; word-break: break-word; }
+  .eitem .em { font-size: 14px; color: var(--ink); margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
   .qitem { display: block; width: 100%; padding: 12px 4px; border-bottom: 1px solid var(--line); }
   .qitem:hover { background: var(--hover); }
   .qtext { white-space: pre-wrap; word-break: break-word; font-size: 15px; }
@@ -612,6 +618,8 @@
     </section>
 
     <section id="journal">
+      <div class="rbtabs"><div class="vseg" id="jTabs"><button type="button" data-j="quote">문구 기록</button><button type="button" data-j="eng">영어 표현</button></div></div>
+      <div id="quotePane">
       <div class="card" id="qForm">
         <h3>문구 기록</h3>
         <div class="desc">책·영상 등을 보다가 남기고 싶은 문구를, 알게 된 날짜와 함께 적어 두세요</div>
@@ -623,6 +631,21 @@
       </div>
       <div class="filters"><input id="qSearch" type="search" placeholder="문구·출처 검색" style="flex:1;min-width:140px"><span id="qFilters" style="display:contents"></span></div>
       <div id="qList"></div>
+      </div>
+      <div id="engPane" class="hidden">
+        <div class="card" id="eForm">
+          <h3>영어 표현 정리함</h3>
+          <div class="desc">기억하고 싶은 영어 단어·구문·문장을 뜻/메모, 알게 된 날짜와 함께 모아 두세요</div>
+          <input id="eText" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어 표현 (예: bite the bullet)">
+          <textarea id="eMean" placeholder="뜻 / 메모 (예: 힘든 일을 꾹 참고 해내다 · 예문 …)" style="margin-top:8px"></textarea>
+          <div class="optrow"><span class="lab">종류</span><span id="eTypes" style="display:contents"></span></div>
+          <div class="field"><label>알게 된 날짜</label><input id="eDate" type="date"></div>
+          <button class="btn" id="eSave" style="width:100%">저장하기</button>
+        </div>
+        <div class="filters"><input id="eSearch" type="search" placeholder="표현·뜻 검색" style="flex:1;min-width:140px"><span id="eFilters" style="display:contents"></span></div>
+        <div class="hint" id="eCount" style="margin:2px 2px 6px"></div>
+        <div id="eList"></div>
+      </div>
     </section>
     <section id="track"><div id="trackBody"></div></section>
   </main>
@@ -800,7 +823,7 @@ function openHolMenu() {
    상태
    ========================================================= */
 const S = {
-  uid: null, tasks: [], folders: [], routines: [], cats: [], quotes: [], meals: [], workouts: [], rbox: "meal", wParts: new Set(), mSlot: null, mSnack: false, diary: new Map(), logs: new Map(), days: new Map(),
+  uid: null, tasks: [], folders: [], routines: [], cats: [], quotes: [], meals: [], workouts: [], expressions: [], jbox: "quote", eType: "구문", eFilter: "all", eSearch: "", rbox: "meal", wParts: new Set(), mSlot: null, mSnack: false, diary: new Map(), logs: new Map(), days: new Map(),
   tab: "plan", view: "month", date: todayStr(),
   open: new Set(JSON.parse(LS.get("openFolders", "[]"))),
   openTrack: new Set(), showArch: false,
@@ -879,7 +902,7 @@ $("#logoutBtn").onclick = () => signOut(auth);
 onAuthStateChanged(auth, (user) => {
   unsubs.forEach((u) => u()); unsubs = [];
   if (!user) {
-    S.uid = null; S.tasks = []; S.folders = []; S.routines = []; S.cats = []; S.quotes = []; S.meals = []; S.workouts = [];
+    S.uid = null; S.tasks = []; S.folders = []; S.routines = []; S.cats = []; S.quotes = []; S.meals = []; S.workouts = []; S.expressions = [];
     $("#shell").classList.add("hidden"); $("#login").classList.remove("hidden"); return;
   }
   S.uid = user.uid;
@@ -893,7 +916,7 @@ function listen() {
   const since = addDays(todayStr(), -90);
   const watch = (name, key) => unsubs.push(onSnapshot(col(name), (s) => { S[key] = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderAll(); }));
   watch("tasks", "tasks"); watch("folders", "folders"); watch("routines", "routines");
-  watch("routineCats", "cats"); watch("quotes", "quotes"); watch("meals", "meals"); watch("workouts", "workouts");
+  watch("routineCats", "cats"); watch("quotes", "quotes"); watch("meals", "meals"); watch("workouts", "workouts"); watch("expressions", "expressions");
   unsubs.push(onSnapshot(col("days"), (s) => { S.days = new Map(s.docs.map((d) => [d.id, d.data()])); renderAll(); }));
   unsubs.push(onSnapshot(query(col("routineLogs"), where("date", ">=", since)), (s) => {
     S.logs = new Map(s.docs.map((d) => { const v = d.data(); return [`${v.routineId}|${v.date}`, v.status]; })); renderAll();
@@ -1599,7 +1622,9 @@ function renderMonth() {
     const segs = [...seen.values()].map((t) => ({ t, sc: Math.max(0, diffDays(rs, t.date)), ec: Math.min(6, diffDays(rs, t.endDate)), s: t.date >= rs, e: t.endDate <= re }))
       .sort((a, b) => a.sc - b.sc || (b.ec - b.sc) - (a.ec - a.sc) || (a.t.createdAt || 0) - (b.t.createdAt || 0));
     const laneEnd = []; segs.forEach((g) => { let i = laneEnd.findIndex((x) => x < g.sc); if (i < 0) { i = laneEnd.length; laneEnd.push(0); } g.lane = i; laneEnd[i] = g.ec; });
-    rowInfo.push({ segs, lanes: laneEnd.length });
+    const cover = new Array(7).fill(0);   // 칸별로 필요한 자리 수 (바가 안 지나가는 칸은 0 → 날짜 바로 아래부터 일정이 시작)
+    segs.forEach((g) => { for (let c = g.sc; c <= g.ec; c++) cover[c] = Math.max(cover[c], g.lane + 1); });
+    rowInfo.push({ segs, lanes: laneEnd.length, cover });
   }
   const cells = [];
   for (let k = 0; k < rows * 7; k++) {
@@ -1607,7 +1632,7 @@ function renderMonth() {
     const cell = h("div", { class: "mcell" + (inMonth ? "" : " out") + (d === today ? " today" : "") + (compact && d === S.date ? " sel" : ""),
       onclick: () => { if (compact) { S.date = d; renderAll(); } else openDaySheet(d); } },
       h("div", { class: "num " + wdClass(dw, hs) }, parseYmd(d).getDate()));
-    const list = eventsOn(d).filter((t) => !isMulti(t)), ri = rowInfo[Math.floor(k / 7)], nl = ri ? ri.lanes : 0;
+    const list = eventsOn(d).filter((t) => !isMulti(t)), ri = rowInfo[Math.floor(k / 7)], nl = ri ? ri.cover[k % 7] : 0;
     if (compact) {
       for (let i = 0; i < nl; i++) cell.append(h("div", { class: "bsp mini", "data-l": i }));
       const bars = list.filter((t) => !isRem(t)), rems = list.filter(isRem);
@@ -2437,7 +2462,7 @@ function renderJournal() {
   list.forEach((x) => box.append(h("button", { class: "qitem", type: "button", onclick: () => openQuoteEditor(x) },
     h("div", { class: "qtext" }, x.text),
     h("div", { class: "qmeta" }, h("span", { class: "lvl" }, x.type || "기타"), [x.source, x.date ? `알게 된 날 ${x.date}` : null].filter(Boolean).join(" · ")))));
-
+  renderEnglish();
 }
 $("#qSearch").addEventListener("input", (e) => { S.qSearch = e.target.value; renderAll(); });
 $("#qSave").onclick = () => {
@@ -2461,6 +2486,59 @@ function openQuoteEditor(x) {
         closeModal(); updateDoc(dref("quotes", x.id), { text, source: fS.value.trim(), type, date: fD.value || x.date || todayStr() }); } }, "저장"),
       h("button", { class: "btn ghost", type: "button", onclick: closeModal }, "취소"),
       h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("이 문구를 삭제할까요?")) { closeModal(); deleteDoc(dref("quotes", x.id)); } } }, "삭제"))));
+}
+
+
+/* =========================================================
+   일기 탭 · 영어 표현 정리함  expressions: {text, meaning, type, date, createdAt}
+   ========================================================= */
+const ETYPES = ["단어", "구문", "문장"];
+const eTypeChips = (el, key, onPick) => { el.textContent = ""; ETYPES.forEach((tp) => el.append(h("button", { class: "chip" + (key() === tp ? " on" : ""), type: "button", "data-t": tp, onclick: () => onPick(tp) }, tp))); };
+$("#jTabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-j]"); if (!b) return; S.jbox = b.dataset.j; renderEnglish(); });
+function renderJournalTabs() {
+  $("#jTabs").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.j === S.jbox));
+  $("#quotePane").classList.toggle("hidden", S.jbox !== "quote"); $("#engPane").classList.toggle("hidden", S.jbox !== "eng");
+}
+function renderEnglish() {
+  renderJournalTabs();
+  if (S.jbox !== "eng") return;
+  eTypeChips($("#eTypes"), () => S.eType, (tp) => { S.eType = tp; renderEnglish(); });
+  if (!$("#eDate").value) $("#eDate").value = todayStr();
+  const fl = $("#eFilters"); fl.textContent = "";
+  ["all", ...ETYPES].forEach((f) => fl.append(h("button", { class: "chip" + (S.eFilter === f ? " on" : ""), type: "button", "data-f": f, onclick: () => { S.eFilter = f; renderEnglish(); } }, f === "all" ? "전체" : f)));
+  const q = S.eSearch.trim().toLowerCase();
+  const list = S.expressions.filter((x) => (S.eFilter === "all" || x.type === S.eFilter) && (!q || ((x.text || "") + " " + (x.meaning || "")).toLowerCase().includes(q)))
+    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
+  $("#eCount").textContent = S.expressions.length ? `총 ${S.expressions.length}개` + (list.length !== S.expressions.length ? ` · 표시 ${list.length}개` : "") : "";
+  const box = $("#eList"); box.textContent = "";
+  if (!list.length) box.append(h("div", { class: "empty" }, S.expressions.length ? "검색 결과가 없어요" : "아직 저장한 영어 표현이 없어요. 위에 적어 보세요."));
+  list.forEach((x) => box.append(h("button", { class: "eitem", type: "button", onclick: () => openExprEditor(x) },
+    h("div", { class: "ex" }, x.text), x.meaning ? h("div", { class: "em" }, x.meaning) : null,
+    h("div", { class: "qmeta" }, h("span", { class: "lvl" }, x.type || "구문"), x.date ? `알게 된 날 ${x.date}` : ""))));
+}
+$("#eSearch").addEventListener("input", (e) => { S.eSearch = e.target.value; renderEnglish(); });
+$("#eText").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); $("#eMean").focus(); } });
+$("#eSave").onclick = () => {
+  const text = $("#eText").value.trim(); if (!text || !S.uid) { $("#eText").focus(); return; }
+  addDoc(col("expressions"), { text, meaning: $("#eMean").value.trim(), type: S.eType, date: $("#eDate").value || todayStr(), createdAt: Date.now() });
+  $("#eText").value = ""; $("#eMean").value = ""; $("#eDate").value = todayStr(); toast("저장했어요"); $("#eText").focus();
+};
+function openExprEditor(x) {
+  let type = x.type || "구문";
+  const fT = h("input", { type: "text", value: x.text || "", autocapitalize: "off", spellcheck: "false" });
+  const fM = h("textarea", {}); fM.value = x.meaning || "";
+  const fD = h("input", { type: "date", value: x.date || "" });
+  const tw = h("div", { class: "optrow", style: "margin:0" });
+  const draw = () => eTypeChips(tw, () => type, (tp) => { type = tp; draw(); });
+  draw();
+  openModal(h("div", {}, h("h3", {}, "영어 표현 편집"),
+    h("div", { class: "field" }, h("label", {}, "영어 표현"), fT), h("div", { class: "field" }, h("label", {}, "뜻 / 메모"), fM),
+    h("div", { class: "field" }, h("label", {}, "종류"), tw), h("div", { class: "field" }, h("label", {}, "알게 된 날짜"), fD),
+    h("div", { class: "actions" },
+      h("button", { class: "btn", type: "button", onclick: () => { const text = fT.value.trim(); if (!text) { fT.focus(); return; }
+        closeModal(); updateDoc(dref("expressions", x.id), { text, meaning: fM.value.trim(), type, date: fD.value || x.date || todayStr() }); } }, "저장"),
+      h("button", { class: "btn ghost", type: "button", onclick: closeModal }, "취소"),
+      h("button", { class: "btn danger", type: "button", onclick: () => { if (confirm("이 표현을 삭제할까요?")) { closeModal(); deleteDoc(dref("expressions", x.id)); } } }, "삭제"))));
 }
 
 /* =========================================================
