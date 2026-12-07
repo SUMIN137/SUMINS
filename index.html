@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#f1f2f4">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -29,8 +29,8 @@
      일정 색 = 3개 변수:  --ef 채움색(종일 바) / --ec 포인트색(점·선) / --et 바 위 글자색
      ========================================================= */
   :root {
-    --bg: #fafafa; --surface: #ffffff; --ink: #2d3748; --inkfg: #fafafa; /* 예전 검정 → 슬레이트 #2d3748 */
-    --sub: #767676; --line: #e4e4e2; --hover: #f1f1ef;
+    --bg: #f1f2f4; --surface: #ffffff; --ink: #2d3748; --inkfg: #f1f2f4; /* 예전 검정 → 슬레이트 #2d3748 */
+    --sub: #6f7684; --line: #dcdfe4; --hover: #e6e8ec;
     --sun: #d6454b; --sat: #3b6fd8; --hkr: #d6454b; --hca: #2f8f6a; /* 일요일 빨강 · 토요일 파랑 · 한국 공휴일 · 캐나다 공휴일 */
     --g: #4fa56f; --y: #d9b43c; --r: #d9685e;
     /* 연한(파스텔) 채움색 */
@@ -867,7 +867,7 @@ function applyTheme() {
   const p = LS.get("theme", "system"), root = document.documentElement;
   if (p === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", p);
   const dark = p === "dark" || (p === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-  $('meta[name="theme-color"]').setAttribute("content", dark ? "#2d3748" : "#fafafa");
+  $('meta[name="theme-color"]').setAttribute("content", dark ? "#2d3748" : "#f1f2f4");
   $("#themeBtn").textContent = { system: "자동", light: "라이트", dark: "다크" }[p];
 }
 $("#themeBtn").onclick = () => {
