@@ -29,7 +29,7 @@
      일정 색 = 3개 변수:  --ef 채움색(종일 바) / --ec 포인트색(점·선) / --et 바 위 글자색
      ========================================================= */
   :root {
-    --bg: #fafafa; --surface: #ffffff; --ink: #141414; --inkfg: #fafafa;
+    --bg: #fafafa; --surface: #ffffff; --ink: #2d3748; --inkfg: #fafafa; /* 예전 검정 → 슬레이트 #2d3748 */
     --sub: #767676; --line: #e4e4e2; --hover: #f1f1ef;
     --sun: #d6454b; --sat: #3b6fd8; --hkr: #d6454b; --hca: #2f8f6a; /* 일요일 빨강 · 토요일 파랑 · 한국 공휴일 · 캐나다 공휴일 */
     --g: #4fa56f; --y: #d9b43c; --r: #d9685e;
@@ -45,16 +45,16 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #101010; --surface: #181818; --ink: #ececec; --inkfg: #101010; --sub: #9b9b9b;
-      --line: #2b2b2b; --hover: #212121; --sun: #ff8a84; --sat: #7ea4ff; --hkr: #ff8a84; --hca: #5fc08a;
-      --c0: #2b2b2a; --c1: #51302e; --c2: #52402a; --c3: #4c4724;
+      --bg: #2d3748; --surface: #364256; --ink: #ececec; --inkfg: #2d3748; --sub: #aab3c2;
+      --line: #46536b; --hover: #3c485e; --sun: #ff8a84; --sat: #7ea4ff; --hkr: #ff8a84; --hca: #5fc08a;
+      --c0: #3d495e; --c1: #51302e; --c2: #52402a; --c3: #4c4724;
       --c4: #2d4533; --c5: #28444c; --c6: #2f3655; --c7: #41314f;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #101010; --surface: #181818; --ink: #ececec; --inkfg: #101010; --sub: #9b9b9b;
-    --line: #2b2b2b; --hover: #212121; --sun: #ff8a84; --sat: #7ea4ff; --hkr: #ff8a84; --hca: #5fc08a;
-    --c0: #2b2b2a; --c1: #51302e; --c2: #52402a; --c3: #4c4724;
+    --bg: #2d3748; --surface: #364256; --ink: #ececec; --inkfg: #2d3748; --sub: #aab3c2;
+    --line: #46536b; --hover: #3c485e; --sun: #ff8a84; --sat: #7ea4ff; --hkr: #ff8a84; --hca: #5fc08a;
+    --c0: #3d495e; --c1: #51302e; --c2: #52402a; --c3: #4c4724;
     --c4: #2d4533; --c5: #28444c; --c6: #2f3655; --c7: #41314f;
   }
   .col-c0 { --ef: var(--c0); --ec: var(--d0); --et: var(--ink); }
@@ -867,7 +867,7 @@ function applyTheme() {
   const p = LS.get("theme", "system"), root = document.documentElement;
   if (p === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", p);
   const dark = p === "dark" || (p === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-  $('meta[name="theme-color"]').setAttribute("content", dark ? "#101010" : "#fafafa");
+  $('meta[name="theme-color"]').setAttribute("content", dark ? "#2d3748" : "#fafafa");
   $("#themeBtn").textContent = { system: "자동", light: "라이트", dark: "다크" }[p];
 }
 $("#themeBtn").onclick = () => {
