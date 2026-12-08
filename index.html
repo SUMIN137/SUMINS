@@ -9,19 +9,14 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Planner</title>
+<!-- 무료 웹폰트 2종: Pretendard(캘린더·최상위 폴더·루틴 카테고리) + 고운돋움(나머지). 오프라인이면 기기 글꼴로 대체 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
 <script>
   try { var p = localStorage.getItem("theme"); if (p === "light" || p === "dark") document.documentElement.setAttribute("data-theme", p); } catch (e) {}
-  // 무료 웹폰트: 고른 글꼴만 내려받음 (오프라인이면 기본 글꼴로 자동 대체)
-  window.FONT_URLS = {
-    pretendard: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
-    noto: "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap",
-    gowun: "https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap"
-  };
-  window.loadFont = function (k) {
-    if (!window.FONT_URLS[k] || document.getElementById("font-" + k)) return;
-    var l = document.createElement("link"); l.id = "font-" + k; l.rel = "stylesheet"; l.href = window.FONT_URLS[k]; document.head.appendChild(l);
-  };
-  try { var f = localStorage.getItem("font"); if (f && window.FONT_URLS[f]) { document.documentElement.setAttribute("data-font", f); window.loadFont(f); } } catch (e) {}
 </script>
 <style>
   /* =========================================================
@@ -70,10 +65,20 @@
   .col-s5 { --ef: var(--s5); --ec: var(--s5); --et: #fff; } .col-s6 { --ef: var(--s6); --ec: var(--s6); --et: #fff; }
   .col-s7 { --ef: var(--s7); --ec: var(--s7); --et: #fff; } .col-s8 { --ef: var(--s8); --ec: var(--s8); --et: #fff; }
 
-  :root { --font: -apple-system, "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif; }
-  :root[data-font="pretendard"] { --font: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
-  :root[data-font="noto"] { --font: "Noto Sans KR", "Malgun Gothic", sans-serif; }
-  :root[data-font="gowun"] { --font: "Gowun Dodum", "Malgun Gothic", sans-serif; }
+  :root {
+    --font: "Gowun Dodum", "Malgun Gothic", -apple-system, "Segoe UI", sans-serif;                                   /* 기본: 고운돋움 */
+    --font-pre: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;           /* 지정 구역: Pretendard */
+  }
+  /* Pretendard 구역 = 캘린더 화면 전체 · 폴더 탭의 최상위 폴더 · 루틴 페이지 상단 카테고리 */
+  #shell[data-eff="plan"] #main, #fside .frow.top, #catBar { font-family: var(--font-pre); }
+
+  /* ---------- 스크롤바: 얇게 + 트랙 투명 + 썸(막대)만 보이게 ---------- */
+  ::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--sub) 45%, transparent); border-radius: 99px; border: 1.5px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--sub) 75%, transparent); background-clip: padding-box; }
+  @supports (-moz-appearance: none) { * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--sub) 50%, transparent) transparent; } }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
     font: 15px/1.45 var(--font); }
@@ -120,7 +125,7 @@
   #nav button { flex: 1; text-align: center; padding: 15px 0; color: var(--sub); font-size: 12.5px; }
   #nav button.on { color: var(--ink); font-weight: 700; box-shadow: inset 0 2px 0 var(--ink); }
   .topr { display: flex; gap: 6px; }
-  #themeBtn, #fontBtn { color: var(--sub); font-size: 13px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
+  #themeBtn { color: var(--sub); font-size: 13px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
 
   #side, #fside, #pside { padding: 0 14px 24px; }
   #main { padding: 0 14px 24px; }
@@ -530,7 +535,7 @@
       <button data-tab="journal">일기</button>
       <button data-tab="track">주간</button>
     </nav>
-    <div class="topr"><button id="fontBtn" aria-label="글꼴 바꾸기">글꼴</button><button id="themeBtn" aria-label="테마 전환">자동</button></div>
+    <div class="topr"><button id="themeBtn" aria-label="테마 전환">자동</button></div>
   </header>
 
   <!-- 1단: 아이디어 저장소 -->
@@ -876,33 +881,6 @@ $("#themeBtn").onclick = () => {
 };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 applyTheme();
-
-/* ---------- 글꼴 ---------- */
-const FONTS = [
-  ["system", "기본 (기기 글꼴)", "-apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif"],
-  ["pretendard", "Pretendard", "'Pretendard Variable', Pretendard, sans-serif"],
-  ["noto", "Noto Sans KR (본고딕)", "'Noto Sans KR', sans-serif"],
-  ["gowun", "고운돋움", "'Gowun Dodum', sans-serif"],
-];
-function applyFont() {
-  const f = LS.get("font", "system"), root = document.documentElement;
-  if (f === "system" || !window.FONT_URLS[f]) root.removeAttribute("data-font"); else { root.setAttribute("data-font", f); window.loadFont(f); }
-  const cur = FONTS.find((x) => x[0] === f) || FONTS[0];
-  $("#fontBtn").textContent = f === "system" ? "글꼴" : cur[1].split(" ")[0];
-}
-$("#fontBtn").onclick = () => {
-  Object.keys(window.FONT_URLS).forEach(window.loadFont); // 미리보기를 위해 3종 모두 불러옴
-  const box = h("div", {}), draw = () => {
-    box.textContent = ""; box.append(h("h3", {}, "글꼴 바꾸기"));
-    FONTS.forEach(([k, name, fam]) => box.append(h("button", { type: "button", class: "list-btn" + (LS.get("font", "system") === k ? " on" : ""), style: `font-family:${fam}`,
-      onclick: () => { LS.set("font", k); applyFont(); draw(); } },
-      (LS.get("font", "system") === k ? "✓  " : "○  ") + name, h("div", { style: "font-size:13px;color:var(--sub);font-weight:400" }, "가나다라 오늘도 한 걸음 12345"))));
-    box.append(h("div", { class: "hint", style: "margin:10px 0" }, "무료 웹폰트예요. 인터넷이 없으면 기본 글꼴로 보여요."),
-      h("div", { class: "actions" }, h("button", { class: "btn", type: "button", onclick: closeModal }, "닫기")));
-  };
-  draw(); openModal(box);
-};
-applyFont();
 
 /* ---------- 로그인 ---------- */
 $("#loginBtn").onclick = async () => {

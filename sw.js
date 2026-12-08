@@ -1,6 +1,6 @@
 // 앱 파일을 기기에 저장해 두어 오프라인에서도 열리게 하는 서비스워커
 // 앱 파일(index.html 등)을 수정해서 다시 올릴 때는 아래 버전 숫자를 올려주세요.
-const CACHE = "planner-v15";
+const CACHE = "planner-v17";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -25,7 +25,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(
       caches.open(CACHE).then(async (c) => {
         const hit = await c.match(e.request, { ignoreSearch: true });
-        const net = fetch(e.request).then((r) => { if (r && r.ok) c.put(e.request, r.clone()); return r; });
+        const net = fetch(e.request, { cache: "no-cache" }).then((r) => { if (r && r.ok) c.put(e.request, r.clone()); return r; });   // 브라우저 임시저장(최대 10분)을 건너뛰고 항상 새 파일 확인
         if (!hit) return net;
         return Promise.race([net, new Promise((res) => setTimeout(() => res(hit), 3000))]).catch(() => hit);
       })
@@ -33,8 +33,9 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // Firebase 라이브러리: 저장된 것을 먼저 쓰고 뒤에서 갱신
-  if (u.hostname === "www.gstatic.com" && u.pathname.startsWith("/firebasejs/")) {
+  // Firebase 라이브러리·웹폰트: 저장된 것을 먼저 쓰고 뒤에서 갱신
+  if ((u.hostname === "www.gstatic.com" && u.pathname.startsWith("/firebasejs/")) ||
+      u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com" || u.hostname === "cdn.jsdelivr.net") {   // 웹폰트도 저장해 두어 오프라인에서도 같은 글꼴
     e.respondWith(
       caches.open(CACHE).then(async (c) => {
         const hit = await c.match(e.request);
