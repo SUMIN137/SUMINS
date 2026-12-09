@@ -6,8 +6,9 @@
 <meta name="theme-color" content="#f1f2f4">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Planner</title>
 <!-- 무료 웹폰트 2종: Pretendard(캘린더·최상위 폴더·루틴 카테고리) + 고운돋움(나머지). 오프라인이면 기기 글꼴로 대체 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -304,7 +305,7 @@
   .mcell:nth-child(7n) { border-right: 0; }
   .mcell.out { opacity: .45; }
   .mcell:hover { background: var(--hover); }
-  .mcell .num { font-weight: 800; font-size: 12.5px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; }
+  .mcell .num { font-family: var(--font); font-weight: 700; font-size: 13px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; }
   .mcell.today .num { background: var(--ink); color: var(--inkfg) !important; }
   .mcell .dmark { position: absolute; right: 4px; top: 4px; font-size: 10px; color: var(--sub); }
   .mmore { font-size: 10.5px; color: var(--sub); padding: 1px 4px; }
@@ -337,7 +338,7 @@
   .wkh { display: block; text-align: center; padding: 4px 0 3px; min-width: 0; border-left: 1px solid var(--line); }
   .wkh:first-child { border-left: 0; }
   .wkh .wd { display: block; font-size: 10px; color: var(--sub); }
-  .wkh .wn { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12.5px; font-weight: 800; }
+  .wkh .wn { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-family: var(--font); font-size: 13px; font-weight: 700; }
   .wkh.today .wn { background: var(--ink); color: var(--inkfg) !important; }
   .ucell { padding: 2px 1px; min-width: 0; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; cursor: pointer; }
   .ucell.g { border-left: 0; cursor: default; }
